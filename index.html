@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brows Luz Saettone | Especialista en Cejas</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --color-fondo: #000000; 
+            --color-texto: #ffffff; 
+            --color-acento: #a200ff; 
+            --color-acento-suave: rgba(162, 0, 255, 0.2);
+            --color-starlashes: #ff2a70; 
+            --color-ltm: #e2a991; /* Color Oro Rosado para LTM Store */
+        }
+
+        /* FONDO GENERAL Y ESTRELLAS */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--color-fondo);
+            background-image: 
+                radial-gradient(1px 1px at 40px 60px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 150px 10px, var(--color-acento), rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 250px 120px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 320px 40px, var(--color-acento), rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 80px 180px, #ffffff, rgba(0,0,0,0));
+            background-size: 400px 400px;
+            color: var(--color-texto);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 { 
+            color: var(--color-texto); 
+            font-weight: 600;
+        }
+
+        .container { 
+            width: 90%; 
+            max-width: 1100px; 
+            margin: auto; 
+            padding: 40px 0; 
+        }
+
+        /* NAVEGACIÓN */
+        nav {
+            display: flex; justify-content: space-between; align-items: center; padding: 20px 5%;
+            background: rgba(0, 0, 0, 0.9); border-bottom: 1px solid var(--color-acento-suave);
+            position: fixed; width: 90%; top: 0; z-index: 1000;
+        }
+        .logo { font-size: 1.8rem; font-weight: 300; color: #fff; text-decoration: none; font-family: 'Montserrat', sans-serif; letter-spacing: 2px;}
+        .logo span { font-weight: 700; color: var(--color-acento); text-shadow: 0 0 10px var(--color-acento); }
+        .menu a { color: #ccc; text-decoration: none; margin-left: 20px; font-size: 0.8rem; font-weight: 600; transition: 0.3s; letter-spacing: 1px;}
+        .menu a:hover { color: var(--color-acento); }
+
+        /* HERO SECTION */
+        .hero {
+            height: 90vh; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4) 40%, var(--color-acento) 100%), 
+                        url('foto-luz.jpg') center/cover no-repeat;
+            padding: 0 20px; margin-top: 60px;
+            position: relative;
+        }
+        .hero::after {
+            content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 100px;
+            background: linear-gradient(to bottom, transparent, #000);
+        }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; text-shadow: 2px 2px 10px rgba(0,0,0,0.8);}
+        .hero p { font-size: 1rem; max-width: 600px; color: #eee; text-shadow: 1px 1px 5px #000; }
+        .btn-hero {
+            background: #000; color: #fff; padding: 12px 30px; text-decoration: none; border-radius: 30px;
+            border: 1px solid #fff; margin-top: 20px; font-size: 0.85rem; letter-spacing: 1px; transition: 0.3s; z-index: 10;
+        }
+        .btn-hero:hover { background: var(--color-acento); border-color: var(--color-acento); box-shadow: 0 0 20px var(--color-acento); }
+
+        /* SOBRE NOSOTROS */
+        .nosotros { text-align: center; margin-top: -30px; position: relative; z-index: 20; padding-bottom: 50px; border-bottom: 1px solid var(--color-acento-suave); }
+        .nosotros-img { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 3px solid var(--color-acento); box-shadow: 0 0 20px var(--color-acento-suave); margin-bottom: 20px; }
+        .nosotros h2 { color: var(--color-acento); font-size: 1.5rem; margin-bottom: 5px; letter-spacing: 2px; }
+        .nosotros p { font-size: 0.9rem; max-width: 600px; margin: auto; color: #ccc; }
+
+        /* SERVICIOS */
+        .servicios-sec { padding: 50px 0; border-bottom: 1px solid var(--color-acento-suave); margin-bottom: 40px;}
+        .servicios-sec h2 { text-align: center; margin-bottom: 40px; font-size: 1.5rem; letter-spacing: 2px; text-transform: uppercase; }
+        .grid-servicios { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .card { background: #000; border: 1px solid var(--color-acento); border-radius: 10px; padding: 10px; width: 220px; text-align: center; box-shadow: 0 0 15px var(--color-acento-suave); }
+        .card img { width: 100%; height: 140px; object-fit: cover; border-radius: 5px; margin-bottom: 15px; }
+        .card h3 { font-size: 0.9rem; margin: 0 0 5px 0; color: #fff; background: var(--color-acento); padding: 5px; border-radius: 3px; text-transform: uppercase;}
+        .card p { font-size: 0.75rem; color: #ccc; margin: 0; }
+
+        /* BANNER PROMOCIONAL STARLASHES */
+        .cross-promo {
+            background: linear-gradient(135deg, rgba(255, 42, 112, 0.15), rgba(162, 0, 255, 0.2));
+            border: 1px solid var(--color-starlashes);
+            border-radius: 15px;
+            padding: 25px 20px;
+            text-align: center;
+            margin: 50px auto 0;
+            max-width: 800px;
+            box-shadow: 0 0 20px rgba(255, 42, 112, 0.2);
+        }
+        .cross-promo h3 { color: #fff; margin-top: 0; margin-bottom: 10px; font-size: 1.3rem; text-shadow: 0 0 10px var(--color-starlashes); }
+        .cross-promo p { font-size: 0.95rem; color: #eee; margin-bottom: 20px; }
+        .btn-promo { background: var(--color-starlashes); color: #fff; padding: 12px 30px; text-decoration: none; border-radius: 30px; font-weight: bold; font-size: 0.85rem; letter-spacing: 1px; display: inline-block; transition: 0.3s; }
+        .btn-promo:hover { box-shadow: 0 0 20px var(--color-starlashes); background: transparent; border: 1px solid var(--color-starlashes); color: var(--color-starlashes); }
+
+        /* ACADEMIA */
+        .flyer-img { width: 100%; max-width: 500px; border-radius: 15px; border: 2px solid var(--color-acento); box-shadow: 0 0 20px var(--color-acento-suave); display: block; margin: 0 auto; }
+
+        /* SECCIÓN INFERIOR */
+        .bottom-layout { display: flex; gap: 30px; padding: 50px 0; flex-wrap: wrap; align-items: flex-start; }
+        .col-left { flex: 1; min-width: 320px; text-align: center; }
+        .col-left h2 { font-size: 1.4rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+        .caja-precios { border: 1px solid var(--color-acento); border-radius: 15px; padding: 20px; box-shadow: 0 0 20px var(--color-acento-suave); background: rgba(20,0,20,0.5); }
+        .caja-precios img { width: 100%; border-radius: 10px; border: 1px solid #333; }
+        .col-right { flex: 1.5; min-width: 320px; text-align: center; }
+        .col-right h2 { font-size: 1.4rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+        .grid-politicas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--color-acento); border: 1px solid var(--color-acento); border-radius: 10px; overflow: hidden; }
+        .pol-item { background: #000; padding: 20px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.75rem; color: #ccc; }
+        .pol-item span { font-size: 1.5rem; margin-bottom: 10px; display: block; }
+        .pol-item strong { color: #fff; }
+
+        /* NUEVA SECCIÓN LTM STORE */
+        .ltm-promo {
+            background: linear-gradient(135deg, #05000a, #1a0b12);
+            border-top: 2px dashed var(--color-ltm);
+            border-bottom: 2px dashed var(--color-ltm);
+            padding: 50px 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .ltm-content {
+            display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap; max-width: 900px; margin: auto;
+        }
+        .ltm-logo {
+            width: 200px; border-radius: 50%; box-shadow: 0 0 30px rgba(226, 169, 145, 0.4); border: 3px solid var(--color-ltm);
+        }
+        .ltm-text { max-width: 450px; text-align: left; }
+        .ltm-text h3 { color: var(--color-ltm); font-size: 1.1rem; margin-bottom: 5px; letter-spacing: 2px; }
+        .ltm-text h2 { color: #fff; font-size: 2.5rem; margin: 0 0 10px 0; letter-spacing: 3px; text-shadow: 0 0 10px rgba(226, 169, 145, 0.5);}
+        .ltm-text p { color: #ccc; font-size: 1rem; margin-bottom: 20px; }
+        .btn-ltm { background: var(--color-ltm); color: #000; font-weight: bold; padding: 12px 25px; border-radius: 30px; text-decoration: none; display: inline-block; transition: 0.3s; letter-spacing: 1px; font-size: 0.85rem;}
+        .btn-ltm:hover { background: transparent; color: var(--color-ltm); border: 1px solid var(--color-ltm); box-shadow: 0 0 15px rgba(226, 169, 145, 0.5); }
+        
+        @media (max-width: 768px) { .ltm-text { text-align: center; } }
+
+        /* FOOTERS Y CREDITOS */
+        footer { text-align: center; padding: 30px 20px; font-size: 0.85rem; color: #aaa; }
+        footer a { color: var(--color-acento); text-decoration: none; font-weight: bold; }
+        
+        .dev-credit { background: #05000a; border-top: 1px solid #1a0033; padding: 15px 20px; text-align: center; font-size: 0.75rem; color: #888; display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap;}
+        .dev-credit img { width: 35px; height: 35px; border-radius: 5px; box-shadow: 0 0 5px var(--color-acento);}
+        .dev-credit a { color: var(--color-acento); text-decoration: none; font-weight: bold; transition: 0.3s;}
+        .dev-credit a:hover { color: #fff; }
+
+        .whatsapp-float { position: fixed; width: 50px; height: 50px; bottom: 80px; right: 20px; background-color: #25d366; color: #FFF; border-radius: 50px; text-align: center; font-size: 24px; box-shadow: 0px 4px 10px rgba(0,0,0,0.5); z-index: 100; display: flex; align-items: center; justify-content: center; transition: 0.3s;}
+        .whatsapp-float:hover { transform: scale(1.1); }
+        .whatsapp-float img { width: 30px; height: 30px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo"><span>BROWS</span> LUZ SAETTONE</a>
+        <div class="menu">
+            <a href="#inicio">INICIO</a>
+            <a href="#servicios">SERVICIOS</a>
+            <a href="#academia">ACADEMIA</a>
+            <a href="#precios">PRECIOS</a>
+            <a href="#politicas">POLÍTICAS</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="inicio">
+        <h1>TU MIRADA, TU BRILLO,<br>NUESTRA PASIÓN.</h1>
+        <p>Especialistas en Diseño de Cejas y Pestañas<br>en el corazón de San Miguel, Buenos Aires.</p>
+        <a href="https://wa.me/5491157498826?text=Hola!%20Quisiera%20reservar%20un%20turno%20%E2%9C%A8" target="_blank" class="btn-hero">RESERVAR TURNO ( WhatsApp )</a>
+    </section>
+
+    <div class="container">
+        
+        <section class="nosotros">
+            <img src="foto-luz.jpg" alt="Luz Saettone" class="nosotros-img">
+            <h2>SOBRE NOSOTROS</h2>
+            <p style="color:#fff; font-size:0.85rem; margin-bottom: 5px;">Pasión por los detalles ✨.</p>
+            <p>Somos un estudio dedicado a resaltar tu belleza natural con la máxima calidad y profesionalismo.<br>Atendemos en San Miguel.</p>
+        </section>
+
+        <section class="servicios-sec" id="servicios">
+            <h2>NUESTROS SERVICIOS</h2>
+            <div class="grid-servicios">
+                <div class="card">
+                    <img src="Diseñoyperfilado+henna.jpeg" alt="Perfilado con Henna">
+                    <h3>PERFILADO + HENNA</h3>
+                    <p>Diseño y sombreado temporal.</p>
+                </div>
+                <div class="card">
+                    <img src="Diseñoyperfilado+laminado.jpeg" alt="Laminado">
+                    <h3>PERFILADO + LAMI</h3>
+                    <p>Cejas orgánicas y peinadas.</p>
+                </div>
+                <div class="card">
+                    <img src="Diseñoyperfiladolaminado+henna.jpeg" alt="Combo Total">
+                    <h3>COMBO TOTAL</h3>
+                    <p>Perfilado, Laminado y Henna.</p>
+                </div>
+                <div class="card">
+                    <img src="Liftingdepestañas.jpeg" alt="Lifting">
+                    <h3>LIFTING PESTAÑAS</h3>
+                    <p>Arqueado natural y tinte.</p>
+                </div>
+            </div>
+
+            <div class="cross-promo">
+                <h3>✨ ¿Buscás Extensiones de Pestañas? ✨</h3>
+                <p>Para volumen ruso, clásicas y diseño de miradas exclusivo, te recomendamos el trabajo increíble de Starlashes.</p>
+                <a href="https://starlashess.github.io/Sitio-Oficial/" target="_blank" class="btn-promo">VER WEB DE STARLASHES</a>
+            </div>
+        </section>
+
+        <section id="academia" style="text-align: center; padding: 50px 20px; background: linear-gradient(135deg, rgba(15,0,25,0.8), rgba(30,0,50,0.6)); border-radius: 20px; border: 1px solid var(--color-acento); margin-bottom: 50px;">
+            <h2 style="font-size: 1.6rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;">✨ BROWS ACADEMY ✨</h2>
+            <p style="margin-bottom: 30px; color: #ccc;">Convertí tu pasión en tu propia fuente de ingresos. Aprendé a diseñar miradas perfectas desde cero.</p>
+            <img src="cursos.jpg" alt="Curso de Cejas - Luz Saettone" class="flyer-img">
+            <br><br>
+            <a href="https://wa.me/5491157498826?text=Hola!%20Quiero%20info%20y%20reservar%20mi%20lugar%20en%20el%20Curso%20de%20Cejas%20%F0%9F%93%9A" target="_blank" class="btn-hero" style="background:var(--color-acento); border:none; padding: 15px 40px; font-size: 1rem;">RESERVÁ TU LUGAR AHORA</a>
+        </section>
+
+        <div class="bottom-layout">
+            <div class="col-left" id="precios">
+                <h2>NUESTROS PRECIOS</h2>
+                <div class="caja-precios">
+                    <img src="precios-cejas.jpeg" alt="Lista de Precios">
+                    <br><br>
+                    <a href="https://wa.me/5491157498826?text=Hola!%20Quisiera%20agendar%20una%20cita%20%E2%9C%A8" target="_blank" class="btn-hero" style="background:var(--color-acento); border:none; width: 80%;">AGENDAR CITA</a>
+                </div>
+            </div>
+
+            <div class="col-right" id="politicas">
+                <h2>POLÍTICAS DE TRABAJO</h2>
+                <div class="grid-politicas">
+                    <div class="pol-item"><span>💸</span>Turnos con seña<br>de <strong>$5000</strong><br>(no reembolsable)</div>
+                    <div class="pol-item"><span>🚫</span>Asistir<br><strong>SIN ACOMPAÑANTES</strong></div>
+                    <div class="pol-item"><span>⏳</span>Tolerancia de espera<br>10-15 min<br><strong>(+$3000)</strong></div>
+                    <div class="pol-item"><span>🧼</span>Asistir<br><strong>SIN MAQUILLAJE</strong></div>
+                    <div class="pol-item"><span>📅</span>Los turnos se<br>cambian con<br><strong>24HS DE AVISO</strong></div>
+                    <div class="pol-item"><span>🎉</span>Feriados<br>tienen recargo<br><strong>(+$4000)</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="ltm-promo">
+        <div class="ltm-content">
+            <img src="logoltm.jpg" alt="LTM Store Logo" class="ltm-logo">
+            <div class="ltm-text">
+                <h3>👑 PRÓXIMAMENTE 👑</h3>
+                <h2>LTM STORE</h2>
+                <p>¡Preparate! Muy pronto inauguramos nuestro exclusivo <strong>Showroom de Ropa</strong>.<br>Misma dirección: Salerno 2288, San Miguel.</p>
+                <a href="https://www.instagram.com/ltmstoree?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="btn-ltm">SEGUINOS EN INSTAGRAM</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        UBICACIÓN: San Miguel. | TEL: <a href="https://wa.me/5491157498826" target="_blank">+54 9 11 5749-8826</a> | INSTAGRAM: <a href="https://www.instagram.com/luzbrows_?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">@luzbrows_</a>
+    </footer>
+
+    <div class="dev-credit">
+        <img src="digitalgamer.png" alt="Digitalgamer_ok">
+        <div>
+            ¿Querés tu propia página web? Consultá sin costo:<br>
+            <a href="https://digitalgamerok.github.io/digitalgamer_ok/" target="_blank">Visitar Portfolio</a> | 
+            WhatsApp: <a href="https://wa.me/5491124562270" target="_blank">11-2456-2270</a>
+        </div>
+    </div>
+
+    <a href="https://wa.me/5491157498826?text=Hola!%20Quisiera%20pedir%20un%20turno%20para%20Cejas/Pesta%C3%B1as%20%E2%9C%A8" class="whatsapp-float" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+    </a>
+
+</body>
+</html>
